@@ -3,3 +3,18 @@
 
 /* Stable navigation on both public views */
 .shell > .nav{margin:0 auto}.empty .tab{margin-top:12px}.archive > .empty{padding:0}.archive > .empty .empty{padding:40px 0}.deck .empty{max-width:100%;}
+
+/* Tactile card movement and readable links on every cardstock. */
+.deck{touch-action:none;perspective:1100px}
+.deck .paper{transform:translate(calc(var(--x) + var(--dx,0px)),calc(var(--y) + var(--dy,0px))) rotate(calc(var(--rot) + var(--tilt,0deg))) scale(var(--lift,1));transition:transform 380ms cubic-bezier(.18,.9,.25,1.15),box-shadow 200ms;cursor:grab}
+.deck .paper.dragging{transition:none;cursor:grabbing;box-shadow:0 24px 42px #37221850}
+@media(max-width:540px){.deck .paper{transform:translate(calc(var(--x)*.23 + var(--dx,0px)),calc(var(--y)*.75 + var(--dy,0px))) rotate(calc(var(--rot) + var(--tilt,0deg))) scale(var(--lift,1))}}
+.reader-body{white-space:normal;min-height:0}.reader-body p,.reader-body ul,.reader-body ol,.reader-body blockquote{margin:0 0 1em}.reader-body :last-child{margin-bottom:0}.reader-body p{white-space:pre-wrap}.reader-body ul,.reader-body ol{padding-left:1.4em}.reader-body blockquote{border-left:2px solid currentColor;padding-left:.8em}.reader-body h3{font:700 1.1em/1.4 var(--mono);margin:0 0 .65em}.reader-body code{font:inherit;background:color-mix(in srgb,currentColor 9%,transparent);padding:0 .2em}.reader-body .note-link{color:var(--card-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}.reader-body .note-link:hover{text-decoration-thickness:2px}.reader-tools{margin:0 32px 24px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}.share-note{font:700 14px var(--sans);border:1px solid currentColor;color:inherit;background:transparent;border-radius:99px;padding:8px 16px}.missing-note{padding:32px;gap:16px}.reader-body a:focus-visible,.share-note:focus-visible{outline-color:currentColor}
+@media(max-width:540px){.reader-tools{margin:0 24px 20px}}
+@media(prefers-reduced-motion:reduce){.deck .paper{transition:none!important}}
+
+/* Continuous front-to-back paper shuffle. */
+.deck{isolation:isolate;perspective:1200px;height:480px}
+.deck .paper{transform-origin:center center;backface-visibility:visible}
+.deck.cycling .paper{transition:none;pointer-events:none}
+@media(max-width:540px){.deck{height:390px;perspective:900px}}
